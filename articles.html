@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статьи | independent-source</title>
+    <style>
+        /* Используем те же стили */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0a0a0a url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiMwYTBhMGEiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTUxNTE1Ii8+PC9zdmc+'); color: #b0b0b0; font: 13px Verdana, Tahoma, Arial, sans-serif; line-height: 1.4; }
+        a { color: #8b0000; text-decoration: underline; }
+        a:hover { color: #f00; text-decoration: none; }
+        .wrapper { width: 960px; margin: 0 auto; background: #0f0f0f; border-left: 2px solid #4a0404; border-right: 2px solid #4a0404; min-height: 100vh; }
+        header { border-bottom: 2px solid #4a0404; padding: 15px 20px; display: flex; justify-content: space-between; align-items: flex-end; background: #111; }
+        .logo h1 { font: 28px 'Courier New', monospace; color: #eee; letter-spacing: -1px; text-transform: uppercase; border-left: 5px solid #8b0000; padding-left: 10px; line-height: 1; }
+        .logo p { font-size: 10px; color: #666; margin-top: 5px; font-style: italic; }
+        nav { background: #1a1a1a; border-bottom: 1px solid #333; padding: 0 20px; }
+        nav ul { list-style: none; display: flex; }
+        nav ul li { margin-right: 20px; }
+        nav ul li a { display: block; padding: 8px 0; color: #ccc; text-decoration: none; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+        nav ul li a:hover { color: #fff; background: #4a0404; }
+        
+        .content-area { padding: 20px; }
+        .page-title { font-size: 20px; color: #eee; margin-bottom: 20px; border-bottom: 2px solid #4a0404; padding-bottom: 10px; }
+        
+        /* Карточка статьи */
+        .article-card {
+            display: flex;
+            border: 1px solid #333;
+            margin-bottom: 15px;
+            background: #151515;
+        }
+        .article-card:hover { border-color: #4a0404; }
+        .article-card img {
+            width: 150px;
+            height: 100%;
+            object-fit: cover;
+            border-right: 1px solid #333;
+            filter: grayscale(100%) contrast(1.2);
+        }
+        .article-info { padding: 15px; }
+        .article-info .date { font-size: 10px; color: #666; margin-bottom: 5px; }
+        .article-info h3 { font-size: 16px; margin-bottom: 10px; }
+        .article-info h3 a { color: #ddd; text-decoration: none; }
+        .article-info h3 a:hover { color: #8b0000; }
+        .article-info p { font-size: 12px; color: #999; }
+
+        footer { border-top: 2px solid #4a0404; padding: 15px 20px; text-align: center; font-size: 10px; color: #555; background: #111; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <header>
+        <div class="logo"><h1>independent-source</h1><p>У истины нет спонсора.</p></div>
+        <div class="header-info"><span id="date-display"></span><br><span style="color:#8b0000;">*Альтернативные СМИ*</span></div>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="articles.html" style="background:#4a0404; color:#fff;">Статьи</a></li>
+            <li><a href="#">Мнение</a></li>
+            <li><a href="#">Архив</a></li>
+            <li><a href="#">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <div class="content-area">
+        <h2 class="page-title">Все материалы</h2>
+        
+        <!-- Сортировка по дате (новые сверху). Копируй этот блок для новых статей -->
+        <div class="article-card">
+            <!-- Замени ссылку на локальный файл martin.jpg -->
+            <img src="c:\Users\Admin\Desktop\sait2\Imgale\MArtin.webp" alt="Martin DAmore">
+            <div class="article-info">
+                <div class="date">08.12.2026</div>
+                <h3><a href="article.html">Выборы в Лос-Сантосе: Мартин Д'Аморе одерживает победу на фоне скандалов</a></h3>
+                <p>Пока одни кандидаты снимаются с гонки, другие обвиняют друг друга в покушениях. Что стоит за победой нового мэра?</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2004–<span id="year"></span> independent-source. Все права защищены. Без трекеров. Без хозяев.</p>
+    </footer>
+</div>
+<script>
+    const now = new Date();
+    document.getElementById('date-display').innerText = now.toLocaleDateString('ru-RU', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('year').innerText = now.getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>independent-source | Другая сторона</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #0a0a0a url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiMwYTBhMGEiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTUxNTE1Ii8+PC9zdmc+'); 
+            color: #b0b0b0; 
+            font: 13px Verdana, Tahoma, Arial, sans-serif; 
+            line-height: 1.4; 
+        }
+        a { color: #8b0000; text-decoration: underline; }
+        a:hover { color: #f00; text-decoration: none; }
+        .wrapper { 
+            width: 960px; margin: 0 auto; background: #0f0f0f; 
+            border-left: 2px solid #4a0404; border-right: 2px solid #4a0404; 
+            min-height: 100vh; 
+        }
+        header { 
+            border-bottom: 2px solid #4a0404; padding: 15px 20px; 
+            display: flex; justify-content: space-between; align-items: flex-end; 
+            background: #111; 
+        }
+        .logo h1 { 
+            font: 28px 'Courier New', monospace; color: #eee; 
+            letter-spacing: -1px; text-transform: uppercase; 
+            border-left: 5px solid #8b0000; padding-left: 10px; line-height: 1; 
+        }
+        .logo p { font-size: 10px; color: #666; margin-top: 5px; font-style: italic; }
+        .header-info { text-align: right; font-size: 10px; color: #555; text-transform: uppercase; }
+        nav { background: #1a1a1a; border-bottom: 1px solid #333; padding: 0 20px; }
+        nav ul { list-style: none; display: flex; }
+        nav ul li { margin-right: 20px; }
+        nav ul li a { 
+            display: block; padding: 8px 0; color: #ccc; 
+            text-decoration: none; font-size: 11px; font-weight: bold; text-transform: uppercase; 
+        }
+        nav ul li a:hover { color: #fff; background: #4a0404; }
+        
+        .main-content { display: flex; padding: 20px; gap: 20px; }
+        .left-col { flex: 2; }
+        .right-col { flex: 1; border-left: 1px solid #333; padding-left: 20px; }
+        
+        .section-title { 
+            font-size: 14px; color: #8b0000; border-bottom: 1px solid #333; 
+            padding-bottom: 5px; margin-bottom: 15px; text-transform: uppercase; font-weight: bold; 
+        }
+        
+        /* Блок "О нас" */
+        .about-box { margin-bottom: 30px; }
+        .about-box h2 { font-size: 20px; color: #eee; margin-bottom: 15px; line-height: 1.2; }
+        .about-box p { margin-bottom: 15px; text-align: justify; }
+
+        /* Вставка видео / iframe */
+        .media-container {
+            width: 100%;
+            margin-bottom: 20px;
+            border: 1px solid #4a0404;
+            background: #000;
+            /* Чтобы iframe не вылезал за рамки */
+            position: relative;
+            padding-bottom: 75%; /* Пропорция 4:3, если понадобится изменить — меняй это значение */
+            height: 0;
+            overflow: hidden;
+        }
+        .media-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Контактный блок */
+        .contact-info {
+            background: #150000;
+            border: 1px solid #4a0404;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        .contact-info h4 { color: #8b0000; font-size: 12px; margin-bottom: 10px; text-transform: uppercase; }
+        .contact-info p { font-size: 12px; margin-bottom: 8px; color: #999; }
+        .contact-info span { color: #ccc; }
+
+        .urgent-box { border: 1px solid #4a0404; padding: 10px; margin-bottom: 20px; background: #150000; }
+        .urgent-box h4 { color: #8b0000; font-size: 12px; margin-bottom: 5px; }
+        .urgent-box ul { list-style: none; font-size: 11px; }
+        .urgent-box ul li { margin-bottom: 8px; border-bottom: 1px dashed #333; padding-bottom: 5px; }
+        .urgent-box ul li a { color: #999; text-decoration: none; }
+        .urgent-box ul li a:hover { color: #fff; }
+
+        footer { 
+            border-top: 2px solid #4a0404; padding: 15px 20px; text-align: center; 
+            font-size: 10px; color: #555; background: #111; margin-top: 20px; 
+        }
+        @media (max-width: 980px) { 
+            .wrapper { width: 100%; border: none; } 
+            .main-content { flex-direction: column; } 
+            .right-col { border-left: none; padding-left: 0; border-top: 1px solid #333; padding-top: 20px; } 
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <header>
+        <div class="logo">
+            <h1>independent-source</h1>
+            <p>У истины нет спонсора.</p>
+        </div>
+        <div class="header-info">
+            <span id="date-display"></span><br>
+            <span style="color:#8b0000;">*Альтернативные СМИ*</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="articles.html">Статьи</a></li>
+            <li><a href="#">Мнение</a></li>
+            <li><a href="#">Архив</a></li>
+            <li><a href="#">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        <div class="left-col">
+            <div class="about-box">
+                <div class="section-title">Кто мы и откуда</div>
+                <h2>МЫ НЕ ЧАСТЬ СИСТЕМЫ. МЫ — АЛЬТЕРНАТИВА.</h2>
+                
+                <!-- ВСТАВКА ВИДЕО С PINTEREST -->
+                <div class="media-container">
+                    <iframe src="c:\Users\Admin\Desktop\sait2\Imgale\gif.jfif" frameborder="0" scrolling="no"></iframe>
+                </div>
+
+                <p>Мы — независимая редакция, базирующаяся в Лос-Сантосе. Наш офис находится в самом сердце города, но наши глаза и уши — повсюду. Мы не связаны с государственными структурами, корпорациями или политическими партиями. Наша единственная цель — проливать свет на то, что от вас пытаются скрыть.</p>
+                
+                <p>Мы верим, что у истины нет спонсора. Пока другие СМИ продаются за рекламные контракты и обещания, мы остаемся верны фактам. Мы работаем для вас — для обычных горожан, которые устали от лжи и двойных стандартов.</p>
+                
+                <p>Если вы стали свидетелем чего-то важного, если у вас есть информация, которая может изменить ход истории — свяжитесь с нами. Мы гарантируем анонимность.</p>
+
+                <div class="contact-info">
+                    <h4>Наши координаты</h4>
+                    <p>Адрес редакции: <span>1024 Integrity Way, Los Santos, SA 90012</span></p>
+                    <p>Горячая линия: <span>555-0192</span></p>
+                    <p>Электронная почта: <span>tip@independent-source.net</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-col">
+            <div class="urgent-box">
+                <h4>&#9888; СРОЧНО / В НОМЕР</h4>
+                <ul>
+                    <li><a href="article.html">Выборы в Лос-Сантосе: Мартин Д'Аморе одерживает победу на фоне скандалов</a></li>
+                    <li><a href="#">Утечка внутренней записки? [Не подтверждено]</a></li>
+                    <li><a href="#">Почему власти хранят молчание?</a></li>
+                </ul>
+            </div>
+
+            <div class="section-title">Последние заголовки</div>
+            <ul style="list-style: square; margin-left: 15px; font-size: 11px; color: #666;">
+                <li style="margin-bottom: 10px;"><a href="#">Экономика меняется. Кто в выигрыше?</a></li>
+                <li style="margin-bottom: 10px;"><a href="#">Местные чиновники закрывают глаза.</a></li>
+                <li style="margin-bottom: 10px;"><a href="#">Связь с Линдом: хронология событий.</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2004–<span id="year"></span> independent-source. Все права защищены. Без трекеров. Без хозяев.</p>
+        <p style="margin-top:5px; color: #333;">Лучше всего просматривать в любом браузере. Сайт не связан с государственными или корпоративными структурами.</p>
+    </footer>
+</div>
+
+<script>
+    const now = new Date();
+    document.getElementById('date-display').innerText = now.toLocaleDateString('ru-RU', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('year').innerText = now.getFullYear();
+</script>
+</body>
+</html>
