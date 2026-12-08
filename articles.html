@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Статьи | independent-source</title>
     <style>
-        /* Используем те же стили */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { background: #0a0a0a url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiMwYTBhMGEiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTUxNTE1Ii8+PC9zdmc+'); color: #b0b0b0; font: 13px Verdana, Tahoma, Arial, sans-serif; line-height: 1.4; }
         a { color: #8b0000; text-decoration: underline; }
@@ -23,7 +22,6 @@
         .content-area { padding: 20px; }
         .page-title { font-size: 20px; color: #eee; margin-bottom: 20px; border-bottom: 2px solid #4a0404; padding-bottom: 10px; }
         
-        /* Карточка статьи */
         .article-card {
             display: flex;
             border: 1px solid #333;
@@ -67,9 +65,20 @@
     <div class="content-area">
         <h2 class="page-title">Все материалы</h2>
         
-        <!-- Сортировка по дате (новые сверху). Копируй этот блок для новых статей -->
+        <!-- Новая статья: Интервью -->
         <div class="article-card">
-            <!-- Замени ссылку на локальный файл martin.jpg -->
+            <!-- Замени на путь к фото Noah.png или обложке -->
+            <img src="Noah.png" alt="Noah Lind">
+            <div class="article-info">
+                <div class="date">08.12.2026</div>
+                <h3><a href="interview.html">Эксклюзив: Ной Линд о выборах, завтраках и «морамойках» в NOVA</a></h3>
+                <p>Наш корреспондент встретился с бывшим кандидатом в мэры, чтобы обсудить его взгляды на город, политических соперников и социальную сеть NOVA.</p>
+            </div>
+        </div>
+
+        <!-- Старая статья -->
+        <div class="article-card">
+            <!-- Замени на путь к фото martin.jpg -->
             <img src="MArtin.webp" alt="Martin DAmore">
             <div class="article-info">
                 <div class="date">08.12.2026</div>
