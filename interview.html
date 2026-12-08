@@ -1,1 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интервью с Ноем Линдом | independent-source</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0a0a0a url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiMwYTBhMGEiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTUxNTE1Ii8+PC9zdmc+'); color: #b0b0b0; font: 13px Verdana, Tahoma, Arial, sans-serif; line-height: 1.6; }
+        a { color: #8b0000; text-decoration: underline; }
+        a:hover { color: #f00; text-decoration: none; }
+        .wrapper { width: 960px; margin: 0 auto; background: #0f0f0f; border-left: 2px solid #4a0404; border-right: 2px solid #4a0404; min-height: 100vh; }
+        header { border-bottom: 2px solid #4a0404; padding: 15px 20px; display: flex; justify-content: space-between; align-items: flex-end; background: #111; }
+        .logo h1 { font: 28px 'Courier New', monospace; color: #eee; letter-spacing: -1px; text-transform: uppercase; border-left: 5px solid #8b0000; padding-left: 10px; line-height: 1; }
+        .logo p { font-size: 10px; color: #666; margin-top: 5px; font-style: italic; }
+        nav { background: #1a1a1a; border-bottom: 1px solid #333; padding: 0 20px; }
+        nav ul { list-style: none; display: flex; }
+        nav ul li { margin-right: 20px; }
+        nav ul li a { display: block; padding: 8px 0; color: #ccc; text-decoration: none; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+        nav ul li a:hover { color: #fff; background: #4a0404; }
+        
+        .article-content { padding: 20px 40px; max-width: 800px; margin: 0 auto; }
+        .article-content h1 { font-size: 24px; color: #eee; margin-bottom: 10px; line-height: 1.2; }
+        .article-content .meta { font-size: 11px; color: #666; margin-bottom: 25px; border-bottom: 1px dotted #333; padding-bottom: 10px; }
+        .article-content p { margin-bottom: 15px; text-align: justify; }
+        
+        /* Стили для диалога */
+        .dialogue { margin-bottom: 10px; }
+        .speaker { font-weight: bold; color: #8b0000; }
+        .stage-direction { font-style: italic; color: #666; font-size: 12px; }
 
+        /* Медиа-вставки */
+        .media-insert { margin: 20px 0; text-align: center; }
+        .media-insert img { max-width: 100%; border: 1px solid #4a0404; filter: grayscale(100%) contrast(1.2); }
+        .caption { font-size: 10px; color: #888; margin-top: 5px; font-style: italic; }
+        
+        /* Логотип СМИ (на белом фоне — инвертируем для темной темы) */
+        .logo-insert img { max-width: 200px; filter: invert(1) grayscale(1); }
+
+        .back-link { display: inline-block; margin-top: 20px; font-size: 12px; }
+
+        footer { border-top: 2px solid #4a0404; padding: 15px 20px; text-align: center; font-size: 10px; color: #555; background: #111; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <header>
+        <div class="logo"><h1>independent-source</h1><p>У истины нет спонсора.</p></div>
+        <div class="header-info"><span id="date-display"></span><br><span style="color:#8b0000;">*Альтернативные СМИ*</span></div>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="articles.html">Статьи</a></li>
+            <li><a href="#">Мнение</a></li>
+            <li><a href="#">Архив</a></li>
+            <li><a href="#">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <div class="article-content">
+        <h1>Эксклюзив: Ной Линд о выборах, завтраках и «морамойках» в NOVA</h1>
+        <div class="meta">Опубликовано: Редакция | <span id="post-date"></span> | Рубрика: Интервью</div>
+
+        <!-- Логотип СМИ Octopus Seeds -->
+        <div class="media-insert logo-insert">
+            <!-- Замени на путь к файлу SMI.png -->
+            <img src="SMI.png" alt="Octopus Seeds">
+            <div class="caption">Логотип издания-партнера</div>
+        </div>
+
+        <p><span class="speaker">От редакции:</span> Наше издание продолжает следить за политической жизнью Лос-Сантоса. Сегодня мы публикуем стенограмму интервью, которое наш коллега из «Octopus Seeds» взял у бывшего кандидата в мэры Ноя Линда. Беседа вышла откровенной, местами провокационной и проливает свет на то, что происходит за кулисами городской политики.</p>
+
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Всех приветствую! С вами Кортни — а точнее «независимое внегосударственное журналистическое объединение»! И сегодня мы берём интервью у жителя Ноаха Линда! <span class="stage-direction">(подносит микрофон к Ною Линду)</span> Здравствуйте!
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Приветствую каждую букашку нашего прекрасного Лос-Сантоса.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Мило... Могли бы вы представиться, рассказать о себе?.. <span class="stage-direction">(с лёгкой улыбкой)</span>
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Я думаю, те, кто это слушают, уже знают обо мне даже больше, чем я хотел. Но раз уж так... Я Ной Линд. Обычный человек, бывший кандидат в Мэры нашего прекрасного города.
+        </div>
+
+        <div class="media-insert">
+            <!-- Замени на путь к файлу Noah.png -->
+            <img src="Noah.png" alt="Noah Lind">
+            <div class="caption">Ной Линд во время интервью. Фото: Octopus Seeds</div>
+        </div>
+
+        <p style="margin-top:20px; font-weight:bold; color:#8b0000;">Вопрос №1 (О городе и штате)</p>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Итак, наш первый вопрос! Судя по соцсети «Nova» и вашим постам, вам небезразлична судьба нашего города, так? Или всего штата?
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> В первую очередь мне не безразлична судьба людей, не важно, где они прописаны. Но я не могу обобщить себя до штата, у нас есть ещё два крупных города. Но округ беспрекословно входит в мои интересы.
+        </div>
+
+        <p style="margin-top:20px; font-weight:bold; color:#8b0000;">Вопрос №2 (О приоритетах, Гетто и прошлых мэрах)</p>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Второй вопрос: хоть вы и вышли из кандидатов в президенты, какие у вас были приоритеты? Например — может быть, стоило снести всё Гетто бульдозерами?.. <span class="stage-direction">(смеясь)</span>
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> В мэры. В моём приоритете было облагораживание каждой улицы нашего города. Ну и усовершенствование работы городских служб.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> А что не так с улицами? Вы считаете, что город должен быть более инфраструктурным?
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Да. Город отдаёт предпочтения всего паре районов, пора бы обратить внимание на южную и северную часть. Народ выбрал очередного мэра-недельку, что пропадёт с бюджетом через пару недель.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> На вашей памяти есть какой-то лучший мэр? Пример для вас или вроде того.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Нет, активно я застал только двух последних, ранее проживал в другом штате. Но эти два не оправдали надежд. Мартин, я уверен, окажется тем же самым лицемером. В любом случае это будет уроком.
+        </div>
+
+        <p style="margin-top:20px; font-weight:bold; color:#8b0000;">Вопрос №3 (О завтраках и мясе дикого оленя)</p>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Интересно... Итак — третий вопрос, готовы?
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Да.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Вы говорили, что каждый мужчина должен начинать свой день с плотного завтрака, так? <span class="stage-direction">(с улыбкой)</span>
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Конечно <span class="stage-direction">(усмехается, поскольку ожидал провокаций)</span>. Каждый человек должен это делать. И не только человек, кстати.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Согласна! Кхм, вы любите яичницу? Какое у вас любимое блюдо?
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Я предпочитаю... На завтрак кашу, иногда яичницу. А в общем предпочитаю стейки.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> А вы когда-нибудь пробовали мясо дикого оленя?
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Нет.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Зря.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Думаю, оно того не стоит.
+        </div>
+
+        <p style="margin-top:20px; font-weight:bold; color:#8b0000;">Вопрос №4 (О Руби Уильямс)</p>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Итак, четвёртый вопрос... Руби Уильямс. Что вы о ней думаете? <span class="stage-direction">(хитро улыбается)</span>
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Это... Кто?
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Вы не знаете?!
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Нет.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Вот и правильно! Знать её не обязательно! Пятый вопрос!
+        </div>
+
+        <p style="margin-top:20px; font-weight:bold; color:#8b0000;">Вопрос №5 (О семье и воспитании)</p>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Кхм, пятый вопрос... Расскажите историю из жизни, то, что сделало вас именно вами <span class="stage-direction">(немного тише и мягче)</span>. Можете рассказать даже несколько.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Воспитание. Я рано потерял родителей, а после меня бросила жена... Крутился как мог. Я скажу честно, моя семья поколениями имеет огромное влияние в Англии. Я рос в аристократическом обществе, но вырос человеком.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> <span class="stage-direction">(подозрительно смотрит на Ноя, но молчит)</span>
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Это всё, что я могу озвучить <span class="stage-direction">(рассказывает с явным интонационным уважением к семье)</span>.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Знаете, это очень мило...
+        </div>
+
+        <p style="margin-top:20px; font-weight:bold; color:#8b0000;">Вопрос №6 (Об алкоголе и самогоне)</p>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Итак, шестой вопрос. Я заметила у вас пост в «Нове», вы любите выпить? Или бутылка залетела вам в руки? <span class="stage-direction">(без насмешки)</span>
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Я выпиваю, но в меру. Не все дела можно решать на трезвую голову.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Да! Но что в тот вечер на вас нашло? Нервы? Возраст? Расскажите!
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Мне нужно было расслабиться. Моя семья за границей, поддержки от народа нет. Я был вынужден оторваться на своём здоровье... чтобы не сделать это на чужом.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Как вы относитесь к самогону?
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Негативно. Любой спиртосодержащий продукт должен проходить проверку и маркировку. Опасно для вашего же здоровья.
+        </div>
+
+        <p style="margin-top:20px; font-weight:bold; color:#8b0000;">Вопрос №7 (О выборах и угрозах)</p>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Хорошо. Седьмой вопрос — почему вы не пошли в президенты? Вы сожалеете об этом? А также... Ждать ли вас в будущем в кандидатах?
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> В мэры. Я не знаю, как сложится моя судьба в связи с угрозами Мартина. Но если всё будет хорошо — я выдвинусь. В конце концов люди увидят, кто был прав.
+        </div>
+
+        <p style="margin-top:20px; font-weight:bold; color:#8b0000;">Вопрос №8 (О жителях города и компромате)</p>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Восьмой вопрос — что вы думаете о жильцах города? Какого вы о них мнения?
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Я не виню жителей в неверной расстановке приоритетов, они не знают всей правды. Просто народу пустили пыль в глаза. Но у меня уже есть интересный материал на компашку Мартина. Ничего незаконного, но для многих откроет глаза. В любом случае я буду трудиться на благо народа и города, даже если они против.
+        </div>
+
+        <p style="margin-top:20px; font-weight:bold; color:#8b0000;">Вопрос №9 (О соцсети «Nova» и порке «маромоек»)</p>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Фу-ух... Это было... Долго, да? Итак, последний вопрос, но не менее интересный и важный... Девятый вопрос. Социальная сеть «Нова». Что вы думаете? Только честно! Место забытое богом, или стоящее место?
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Оно не забыто, но засорено мусором. Похоть, споры и ругань. Я такое не одобряю. Но само по себе оно крутое.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Согласны ли вы с тем, что стоит надавать плёткой по заднице всем «марамойкам»?
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Да.
+        </div>
+
+        <div class="media-insert">
+            <!-- Замени на путь к файлу Baba.png -->
+            <img src="Baba.png" alt="Courtney Wingate">
+            <div class="caption">Ведущая интервью Кортни Уингейт. Фото: Octopus Seeds</div>
+        </div>
+
+        <p style="margin-top:20px; font-weight:bold; color:#8b0000;">Прощание</p>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> <span class="stage-direction">(разминает спину, делает тяжёлый вздох)</span>
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Наконец-то <span class="stage-direction">(хрустит спиной, отряхивает пиджак)</span>.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Ну... вот и всё, на этом всё. С вами был Ной Линд... Ваши комментарии по поводу нашей встречи?
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Noah Lind:</span> Приятно было провести время. Извините, вынужден покинуть вас.
+        </div>
+        <div class="dialogue">
+            <span class="speaker">Courtney Wingate:</span> Пока-пока!
+        </div>
+
+        <p style="margin-top:20px;"><span class="speaker">От редакции:</span> Мы благодарим «Octopus Seeds» за предоставленную стенограмму. Напоминаем, что мнение спикера может не совпадать с позицией нашей редакции. Мы продолжаем следить за развитием событий.</p>
+
+        <a href="articles.html" class="back-link">&laquo; Вернуться к списку статей</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2004–<span id="year"></span> independent-source. Все права защищены. Без трекеров. Без хозяев.</p>
+    </footer>
+</div>
+<script>
+    const now = new Date();
+    document.getElementById('date-display').innerText = now.toLocaleDateString('ru-RU', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('post-date').innerText = now.toLocaleDateString('ru-RU');
+    document.getElementById('year').innerText = now.getFullYear();
+</script>
+</body>
+</html>
