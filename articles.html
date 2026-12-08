@@ -10,9 +10,13 @@
         a { color: #8b0000; text-decoration: underline; }
         a:hover { color: #f00; text-decoration: none; }
         .wrapper { width: 960px; margin: 0 auto; background: #0f0f0f; border-left: 2px solid #4a0404; border-right: 2px solid #4a0404; min-height: 100vh; }
-        header { border-bottom: 2px solid #4a0404; padding: 15px 20px; display: flex; justify-content: space-between; align-items: flex-end; background: #111; }
-        .logo h1 { font: 28px 'Courier New', monospace; color: #eee; letter-spacing: -1px; text-transform: uppercase; border-left: 5px solid #8b0000; padding-left: 10px; line-height: 1; }
-        .logo p { font-size: 10px; color: #666; margin-top: 5px; font-style: italic; }
+        
+        header { border-bottom: 2px solid #4a0404; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; background: #111; }
+        .logo { display: flex; flex-direction: column; justify-content: center; }
+        .logo img { max-height: 60px; width: auto; display: block; margin-bottom: 5px; }
+        .logo p { font-size: 10px; color: #666; font-style: italic; text-align: left; }
+
+        .header-info { text-align: right; font-size: 10px; color: #555; text-transform: uppercase; }
         nav { background: #1a1a1a; border-bottom: 1px solid #333; padding: 0 20px; }
         nav ul { list-style: none; display: flex; }
         nav ul li { margin-right: 20px; }
@@ -22,20 +26,9 @@
         .content-area { padding: 20px; }
         .page-title { font-size: 20px; color: #eee; margin-bottom: 20px; border-bottom: 2px solid #4a0404; padding-bottom: 10px; }
         
-        .article-card {
-            display: flex;
-            border: 1px solid #333;
-            margin-bottom: 15px;
-            background: #151515;
-        }
+        .article-card { display: flex; border: 1px solid #333; margin-bottom: 15px; background: #151515; }
         .article-card:hover { border-color: #4a0404; }
-        .article-card img {
-            width: 150px;
-            height: 100%;
-            object-fit: cover;
-            border-right: 1px solid #333;
-            filter: grayscale(100%) contrast(1.2);
-        }
+        .article-card img { width: 150px; height: 100%; object-fit: cover; border-right: 1px solid #333; filter: grayscale(100%) contrast(1.2); }
         .article-info { padding: 15px; }
         .article-info .date { font-size: 10px; color: #666; margin-bottom: 5px; }
         .article-info h3 { font-size: 16px; margin-bottom: 10px; }
@@ -49,7 +42,10 @@
 <body>
 <div class="wrapper">
     <header>
-        <div class="logo"><h1>independent-source</h1><p>У истины нет спонсора.</p></div>
+        <div class="logo">
+            <a href="index.html"><img src="logo.png" alt="independent-source"></a>
+            <p>У истины нет спонсора.</p>
+        </div>
         <div class="header-info"><span id="date-display"></span><br><span style="color:#8b0000;">*Альтернативные СМИ*</span></div>
     </header>
     <nav>
@@ -65,9 +61,7 @@
     <div class="content-area">
         <h2 class="page-title">Все материалы</h2>
         
-        <!-- Новая статья: Интервью -->
         <div class="article-card">
-            <!-- Замени на путь к фото Noah.png или обложке -->
             <img src="Noah.png" alt="Noah Lind">
             <div class="article-info">
                 <div class="date">08.12.2026</div>
@@ -76,14 +70,12 @@
             </div>
         </div>
 
-        <!-- Старая статья -->
         <div class="article-card">
-            <!-- Замени на путь к фото martin.jpg -->
             <img src="MArtin.webp" alt="Martin DAmore">
             <div class="article-info">
                 <div class="date">08.12.2026</div>
                 <h3><a href="article.html">Выборы в Лос-Сантосе: Мартин Д'Аморе одерживает победу на фоне скандалов</a></h3>
-                <p>Пока одни кандидаты снимаются с гонки, другие обвиняют друг друга в покушениях. Что стоит за победой нового мэра?</p>
+                <p>Пока одни кандидаты снимаются с гонки, другие обвиняют друг друга в покупках. Что стоит за победой нового мэра?</p>
             </div>
         </div>
 
