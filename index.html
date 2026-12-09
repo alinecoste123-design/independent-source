@@ -93,6 +93,17 @@
             border-top: 2px solid #4a0404; padding: 15px 20px; text-align: center; 
             font-size: 10px; color: #555; background: #111; margin-top: 20px; 
         }
+        
+        /* Стили для контейнера счетчика */
+        .counter-container {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
         @media (max-width: 980px) { 
             .wrapper { width: 100%; border: none; } 
             .main-content { flex-direction: column; } 
@@ -130,7 +141,7 @@
                 <h2>МЫ НЕ ЧАСТЬ СИСТЕМЫ. МЫ — АЛЬТЕРНАТИВА.</h2>
                 
                 <div class="media-container">
-                    <iframe src="gif.png" frameborder="0" scrolling="no"></iframe>
+                    <iframe src="https://assets.pinterest.com/ext/embed.html?id=491596115580717963" frameborder="0" scrolling="no"></iframe>
                 </div>
 
                 <p>Мы — независимая редакция, базирующаяся в Лос-Сантосе. Наш офис находится в самом сердце города, но наши глаза и уши — повсюду. Мы не связаны с государственными структурами, корпорациями или политическими партиями. Наша единственная цель — проливать свет на то, что от вас пытаются скрыть.</p>
@@ -142,7 +153,6 @@
                 <div class="contact-info">
                     <h4>Наши координаты</h4>
                     <p>Адрес редакции: <span>1024 Integrity Way, Los Santos, SA 90012</span></p>
-                    <!-- Номер заменен на 670-908 -->
                     <p>Горячая линия: <span>670-908</span></p>
                     <p>Электронная почта: <span>tip@independent-source.net</span></p>
                 </div>
@@ -155,7 +165,7 @@
                 <ul>
                     <li><a href="article.html">Выборы в Лос-Сантосе: Мартин Д'Аморе одерживает победу на фоне скандалов</a></li>
                     <li><a href="interview.html">Эксклюзив: Ной Линд о выборах, завтраках и «морамойках» в NOVA</a></li>
-                    <li><a href="#">Почему власти хранят молчание?</a></li>
+                    <li><a href="news.html">Срочно: в центре города расстреляли рэпера DaggerVylen</a></li>
                 </ul>
             </div>
 
@@ -171,6 +181,11 @@
     <footer>
         <p>&copy; 2004–<span id="year"></span> independent-source. Все права защищены. Без трекеров. Без хозяев.</p>
         <p style="margin-top:5px; color: #333;">Лучше всего просматривать в любом браузере. Сайт не связан с государственными или корпоративными структурами.</p>
+        
+        <!-- Блок со счетчиком -->
+        <div class="counter-container">
+            <script src="https://www.stats4u.net/s4u.js" data-id="939675185" data-style="4404" async></script>
+        </div>
     </footer>
 </div>
 
