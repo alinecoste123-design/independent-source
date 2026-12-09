@@ -8,42 +8,42 @@
         /* ОСНОВА */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
-            /* Желтый фон с легким узором */
-            background-color: #ffffcc; 
-            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm20 20h20v20H20V20zM0 20h20v20H0V20z' fill='%23ffff99' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+            /* Твой космический фон */
+            background: #000 url('Fon.gif') repeat; 
             color: #000; 
             font: 13px Tahoma, Arial, sans-serif; 
-            line-height: 1.4;
+            line-height: 1.5;
             overflow-x: hidden;
+            background-attachment: fixed; /* Фон не двигается при прокрутке */
         }
         
         /* ССЫЛКИ */
-        a { color: #ff00ff; text-decoration: underline; font-weight: bold; }
-        a:hover { color: #0000ff; background: #ffff00; text-decoration: none; }
+        a { color: #ff00ff; text-decoration: underline; font-weight: bold; text-shadow: 1px 1px 0 #000; }
+        a:hover { color: #ffff00; background: #0000ff; text-decoration: none; }
 
-        /* ОБЕРТКА (сделал уже, как старые сайты) */
+        /* ОБЕРТКА */
         .wrapper { 
-            width: 800px; margin: 0 auto; background: #fff; 
-            border-left: 10px ridge #ff9900; 
-            border-right: 10px ridge #ff9900; 
+            width: 850px; margin: 0 auto; background: rgba(0, 0, 0, 0.7); /* Полупрозрачный черный, чтобы читался текст на фоне */
+            border-left: 5px solid #ffcc66; 
+            border-right: 5px solid #ffcc66; 
             min-height: 100vh; position: relative;
-            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            box-shadow: 0 0 30px #ff00ff;
         }
 
         /* ШАПКА */
         header { 
-            border-bottom: 5px double #ff0000; padding: 10px; 
-            background: #000; text-align: center;
+            border-bottom: 5px double #ffcc66; padding: 15px; 
+            background: rgba(0, 0, 0, 0.8); text-align: center;
         }
         header h1 { 
-            font: 26px 'Times New Roman', serif; color: #ffff00; 
+            font: 28px 'Courier New', monospace; color: #ffff00; 
             letter-spacing: 2px; text-transform: uppercase; 
-            text-shadow: 2px 2px 0 #ff0000, -1px -1px 0 #0000ff;
+            text-shadow: 0 0 10px #ff00ff, 2px 2px 0 #ff0000;
         }
         header p { font-size: 12px; color: #00ff00; margin-top: 5px; font-style: italic; font-weight: bold; }
 
         /* КОНТЕНТ */
-        .content-area { padding: 20px 20px 80px 20px; background: #ffffff; }
+        .content-area { padding: 20px; }
         
         /* БЕГУЩАЯ СТРОКА */
         .marquee-box {
@@ -57,19 +57,19 @@
 
         /* ЗАГОЛОВОК РАЗДЕЛА */
         .page-title { 
-            font-size: 22px; color: #ff00ff; margin-bottom: 20px; 
-            border-bottom: 3px dotted #0000ff; padding-bottom: 5px; 
+            font-size: 24px; color: #ffcc66; margin-bottom: 20px; 
+            border-bottom: 3px dotted #ff00ff; padding-bottom: 5px; 
             text-transform: uppercase; font-weight: bold;
-            text-shadow: 1px 1px 0 #ffff00;
+            text-shadow: 2px 2px 0 #000;
         }
         
-        /* КАРТОЧКИ ТЕОРИЙ (В стиле гостевых книг 2000-х) */
+        /* КАРТОЧКИ ТЕОРИЙ (ПОЛУПРОЗРАЧНЫЕ) */
         .theory-card { 
-            border: 3px outset #ffcc66; background: #ffffe0; 
+            border: 3px outset #ffcc66; background: rgba(255, 255, 204, 0.9); /* Желтый с прозрачностью */
             padding: 15px; margin-bottom: 20px; 
             position: relative;
         }
-        .theory-card:hover { border-style: inset; background: #ffffcc; }
+        .theory-card:hover { border-style: inset; background: rgba(255, 255, 153, 0.95); }
         
         .theory-card .date { 
             font-size: 10px; color: #ff0000; margin-bottom: 5px; 
@@ -90,15 +90,16 @@
         /* ГИФКИ И ДЕКОР */
         .decor-img {
             float: right;
-            margin-left: 10px;
-            border: 2px solid #ff00ff;
-            max-width: 100px;
+            margin-left: 15px;
+            border: 3px ridge #ff00ff;
+            max-width: 120px;
+            background: #000;
         }
 
         /* ПОДВАЛ */
         footer { 
-            border-top: 5px double #0000ff; padding: 15px 20px; text-align: center; 
-            font-size: 11px; color: #ff0000; background: #ffff99; margin-top: 20px; 
+            border-top: 5px double #ffcc66; padding: 15px 20px; text-align: center; 
+            font-size: 11px; color: #ffff00; background: rgba(0, 0, 0, 0.9); margin-top: 20px; 
             font-weight: bold;
         }
 
@@ -131,8 +132,8 @@
         
         <!-- Карточка 1 -->
         <div class="theory-card">
-            <!-- Вставь сюда любую маленькую гифку или картинку (например, глаз или НЛО) -->
-            <img src="https://media.giphy.com/media/3o7TKSjRrfIPjeiV7y/giphy.gif" class="decor-img" alt="НЛО">
+            <!-- Твой глаз -->
+            <img src="eye.png" class="decor-img" alt="Всевидящее Око">
             <div class="date">09.12.2026 // 23:59</div>
             <h3>Правительство скрывает правду о вышках 5G в Сэнди Шорс?</h3>
             <p>Местные жители жалуются на странный шум. Наши источники утверждают, что это не просто вышки связи. <span class="red-text">ВНИМАНИЕ:</span> мы получили доказательства, что они передают сигналы для <span class="blue-text">контроля разума</span>. Читайте подробности в нашем закрытом архиве. <a href="#">[Читать далее...]</a></p>
@@ -140,6 +141,8 @@
 
         <!-- Карточка 2 -->
         <div class="theory-card">
+            <!-- Твоя планета -->
+            <img src="Planet.png" class="decor-img" alt="Планета">
             <div class="date">08.12.2026 // 12:00</div>
             <h3>Мартин Д'Аморе — не человек? Анализ его речей</h3>
             <p>Мы проанализировали записи его выступлений. Слишком ровный пульс. Слишком идеальная дикция. <span class="red-text">Совпадение? Не думаем.</span> Возможно, он — рептилоид, или продукт секретной программы. <span class="blue-text">Наши источники молчат.</span> Мы будем следить за ним.</p>
