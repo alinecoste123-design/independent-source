@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теории | independent-source</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0a0a0a url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiMwYTBhMGEiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTUxNTE1Ii8+PC9zdmc+'); color: #b0b0b0; font: 13px Verdana, Tahoma, Arial, sans-serif; line-height: 1.4; }
+        a { color: #8b0000; text-decoration: underline; }
+        a:hover { color: #f00; text-decoration: none; }
+        .wrapper { width: 960px; margin: 0 auto; background: #0f0f0f; border-left: 2px solid #4a0404; border-right: 2px solid #4a0404; min-height: 100vh; }
+        header { border-bottom: 2px solid #4a0404; padding: 15px 20px; display: flex; justify-content: space-between; align-items: flex-end; background: #111; }
+        .logo h1 { font: 28px 'Courier New', monospace; color: #eee; letter-spacing: -1px; text-transform: uppercase; border-left: 5px solid #8b0000; padding-left: 10px; line-height: 1; }
+        .logo p { font-size: 10px; color: #666; margin-top: 5px; font-style: italic; }
+        .header-info { text-align: right; font-size: 10px; color: #555; text-transform: uppercase; }
+        nav { background: #1a1a1a; border-bottom: 1px solid #333; padding: 0 20px; }
+        nav ul { list-style: none; display: flex; }
+        nav ul li { margin-right: 20px; }
+        nav ul li a { display: block; padding: 8px 0; color: #ccc; text-decoration: none; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+        nav ul li a:hover { color: #fff; background: #4a0404; }
+        
+        .content-area { padding: 20px; }
+        .page-title { font-size: 20px; color: #eee; margin-bottom: 20px; border-bottom: 2px solid #4a0404; padding-bottom: 10px; }
+        
+        /* Карточки для теорий */
+        .theory-card { border: 1px solid #4a0404; background: #150000; padding: 15px; margin-bottom: 15px; }
+        .theory-card:hover { border-color: #8b0000; }
+        .theory-card .date { font-size: 10px; color: #666; margin-bottom: 5px; }
+        .theory-card h3 { font-size: 16px; margin-bottom: 10px; color: #ddd; }
+        .theory-card p { font-size: 12px; color: #aaa; font-style: italic; }
+
+        /* Блок с чатом */
+        .chat-section { margin-top: 30px; border-top: 2px solid #4a0404; padding-top: 20px; }
+        .chat-section h3 { color: #8b0000; text-transform: uppercase; margin-bottom: 15px; font-size: 14px; }
+        .chat-container { width: 100%; display: flex; justify-content: center; padding: 10px 0; }
+
+        footer { border-top: 2px solid #4a0404; padding: 15px 20px; text-align: center; font-size: 10px; color: #555; background: #111; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <header>
+        <div class="logo"><h1>independent-source</h1><p>У истины нет спонсора.</p></div>
+        <div class="header-info"><span id="date-display"></span><br><span style="color:#8b0000;">*Альтернативные СМИ*</span></div>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="articles.html">Статьи</a></li>
+            <li><a href="theories.html" style="background:#4a0404; color:#fff;">Теории</a></li>
+            <li><a href="#">Архив</a></li>
+            <li><a href="#">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <div class="content-area">
+        <h2 class="page-title">Теории и Слухи</h2>
+        
+        <!-- Пример карточки теории -->
+        <div class="theory-card">
+            <div class="date">09.12.2026</div>
+            <h3>Правительство скрывает правду о вышках 5G в Сэнди Шорс?</h3>
+            <p>Местные жители жалуются на странный шум. Наши источники утверждают, что это не просто вышки связи...</p>
+        </div>
+
+        <div class="theory-card">
+            <div class="date">08.12.2026</div>
+            <h3>Мартин Д'Аморе — не человек? Анализ его речей</h3>
+            <p>Мы проанализировали записи его выступлений. Слишком ровный пульс. Слишком идеальная дикция. Совпадение? Не думаем.</p>
+        </div>
+
+        <!-- ЧАТ -->
+        <div class="chat-section">
+            <h3>Обсудить теории (Общий чат)</h3>
+            <div class="chat-container">
+                <!-- Твой код Chatango -->
+                <script id="cid0020000457827401348" data-cfasync="false" async src="//st.chatango.com/js/gz/emb.js" style="width: 286px;height: 374px;">{"handle":"theoryindependent","arch":"js","styles":{"a":"99cc33","b":45,"c":"000000","d":"000000","f":45,"i":45,"k":"99cc33","l":"99cc33","m":"99cc33","o":45,"p":"10","q":"99cc33","r":45,"surl":0,"fwtickm":1}}</script>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2004–<span id="year"></span> independent-source. Все права защищены. Без трекеров. Без хозяев.</p>
+    </footer>
+</div>
+<script>
+    const now = new Date();
+    document.getElementById('date-display').innerText = now.toLocaleDateString('ru-RU', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('year').innerText = now.getFullYear();
+</script>
+</body>
+</html>
