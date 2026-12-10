@@ -8,13 +8,12 @@
         /* ОСНОВА */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
-            /* Твой космический фон */
             background: #000 url('Fon.gif') repeat; 
             color: #000; 
             font: 13px Tahoma, Arial, sans-serif; 
             line-height: 1.5;
             overflow-x: hidden;
-            background-attachment: fixed; /* Фон не двигается при прокрутке */
+            background-attachment: fixed;
         }
         
         /* ССЫЛКИ */
@@ -23,7 +22,7 @@
 
         /* ОБЕРТКА */
         .wrapper { 
-            width: 850px; margin: 0 auto; background: rgba(0, 0, 0, 0.7); /* Полупрозрачный черный, чтобы читался текст на фоне */
+            width: 850px; margin: 0 auto; background: rgba(0, 0, 0, 0.7);
             border-left: 5px solid #ffcc66; 
             border-right: 5px solid #ffcc66; 
             min-height: 100vh; position: relative;
@@ -63,9 +62,9 @@
             text-shadow: 2px 2px 0 #000;
         }
         
-        /* КАРТОЧКИ ТЕОРИЙ (ПОЛУПРОЗРАЧНЫЕ) */
+        /* КАРТОЧКИ ТЕОРИЙ */
         .theory-card { 
-            border: 3px outset #ffcc66; background: rgba(255, 255, 204, 0.9); /* Желтый с прозрачностью */
+            border: 3px outset #ffcc66; background: rgba(255, 255, 204, 0.9);
             padding: 15px; margin-bottom: 20px; 
             position: relative;
         }
@@ -96,6 +95,102 @@
             background: #000;
         }
 
+        /* НОВЫЙ ДЕКОР */
+        .blink { animation: blink 1s step-start infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            border-top: 2px dashed #ff00ff;
+            border-bottom: 2px dashed #ff00ff;
+            padding: 5px;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        .divider img { vertical-align: middle; }
+
+        .sidebar-box {
+            border: 3px ridge #00ff00;
+            background: rgba(0, 0, 0, 0.85);
+            color: #00ff00;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+        .sidebar-box h4 {
+            color: #ffff00;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            border-bottom: 1px dotted #ff00ff;
+            padding-bottom: 4px;
+        }
+        .sidebar-box ul { list-style: none; }
+        .sidebar-box li { margin: 4px 0; }
+        .sidebar-box li::before { content: "► "; color: #ff00ff; }
+
+        .counter-box {
+            text-align: center;
+            border: 2px inset #ffcc66;
+            background: #000;
+            padding: 8px;
+            margin: 15px 0;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+        .counter-box .digits {
+            background: #111;
+            color: #00ff00;
+            padding: 2px 6px;
+            border: 1px solid #00ff00;
+            letter-spacing: 3px;
+        }
+
+        .badge88 {
+            display: inline-block;
+            margin: 3px;
+            border: 1px solid #ffcc66;
+            background: #000;
+            color: #ffff00;
+            font-size: 10px;
+            padding: 2px 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .email-box {
+            text-align: center;
+            border: 2px dashed #ff00ff;
+            padding: 10px;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: #ffff00;
+            font-size: 12px;
+        }
+        .email-box input[type="text"] {
+            background: #000;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            padding: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .email-box input[type="button"] {
+            background: #0000ff;
+            color: #ffff00;
+            border: 2px outset #ffcc66;
+            padding: 3px 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .old-post-note {
+            font-size: 10px;
+            color: #ff0000;
+            font-style: italic;
+            margin-top: 8px;
+            border-top: 1px dotted #ff0000;
+            padding-top: 4px;
+        }
+
         /* ПОДВАЛ */
         footer { 
             border-top: 5px double #ffcc66; padding: 15px 20px; text-align: center; 
@@ -110,7 +205,7 @@
             right: 20px;
             z-index: 9999;
             background: #000;
-            border: 4px ridge #ffcc66; /* Желтая рамка */
+            border: 4px ridge #ffcc66;
             box-shadow: 5px 5px 0 #ff00ff;
         }
     </style>
@@ -120,6 +215,10 @@
     <header>
         <h1>Theories by independent-source</h1>
         <p>Осторожно: нецензурная лексика и нездоровые идеи</p>
+        <!-- Декор: гифка под шапкой -->
+        <div style="margin-top:10px;">
+            <img src="construct.gif" alt="Under construction" style="max-width:200px;">
+        </div>
     </header>
 
     <div class="content-area">
@@ -128,43 +227,116 @@
             <marquee scrollamount="5">ВНИМАНИЕ! ВСЕ ТЕОРИИ ЯВЛЯЮТСЯ ПРАВДОЙ! НЕ ДОВЕРЯЙТЕ ПРАВИТЕЛЬСТВУ! ПРОВЕРЯЙТЕ ФАКТЫ! СВОБОДА СЛОВУ! THE TRUTH IS OUT THERE!</marquee>
         </div>
 
+        <!-- Декор: разделитель -->
+        <div class="divider">
+            <img src="divider.gif" alt="---" style="max-width:100%;">
+            <span class="blink" style="color:#ff00ff; font-weight:bold;"> ★ СВЕЖИЕ УТЕЧКИ ★ </span>
+            <img src="divider.gif" alt="---" style="max-width:100%;">
+        </div>
+
         <h2 class="page-title">Теории и Слухи</h2>
         
         <!-- Карточка 1 -->
         <div class="theory-card">
-            <!-- Твой глаз -->
             <img src="eye.png" class="decor-img" alt="Всевидящее Око">
             <div class="date">09.02.2009 // 23:59</div>
             <h3>Правительство скрывает правду о вышках 5G в Сэнди Шорс?</h3>
-            <p>Местные жители жалуются на странный шум. Наши источники утверждают, что это не просто вышки связи. <span class="red-text">ВНИМАНИЕ:</span> мы получили доказательства, что они передают сигналы для <span class="blue-text">контроля разума</span>. Читайте подробности в нашем закрытом архиве. <a href="#">[Читать далее...]</a></p>
+            <p>Местные жители жалуются на странный шум. Наши источники утверждают, что это не просто вышки связи. <span class="red-text">ВНИМАНИЕ:</span> мы получили доказательства, что они передают сигналы для <span class="blue-text">контроля разума</span>. Читайте подробности в нашем закрытом архиве. <a href="404.html" target="_blank">[Читать далее...]</a></p>
         </div>
 
         <!-- Карточка 2 -->
         <div class="theory-card">
-            <!-- Твоя планета -->
             <img src="Planet.png" class="decor-img" alt="Планета">
             <div class="date">12.08.2010 // 12:00</div>
             <h3>Барак Обама — не человек? Анализ его речей</h3>
-            <p>Мы проанализировали записи его выступлений. Слишком ровный пульс. Слишком идеальная дикция. <span class="red-text">Совпадение? Не думаем.</span> Возможно, он — рептилоид, или продукт секретной программы. <span class="blue-text">Наши источники молчат.</span> Мы будем следить за ним.</p>
+            <p>Мы проанализировали записи его выступлений. Слишком ровный пульс. Слишком идеальная дикция. <span class="red-text">Совпадение? Не думаем.</span> Возможно, он — рептилоид, или продукт секретной программы. <span class="blue-text">Наши источники молчат.</span> Мы будем следить за ним. <a href="404.html" target="_blank">[Читать далее...]</a></p>
         </div>
 
         <!-- Карточка 3 -->
         <div class="theory-card">
             <div class="date">07.12.2006 // 04:20</div>
             <h3>Кто на самом деле взорвал статую на пляже?</h3>
-            <p>Официальная версия — несчастный случай. Но мы-то знаем, что это был <span class="red-text">спланированный акт</span>, чтобы отвлечь внимание от <span class="blue-text">тайных раскопок</span> под городом. Наши люди уже на месте.</p>
+            <p>Официальная версия — несчастный случай. Но мы-то знаем, что это был <span class="red-text">спланированный акт</span>, чтобы отвлечь внимание от <span class="blue-text">тайных раскопок</span> под городом. Наши люди уже на месте. <a href="404.html" target="_blank">[Читать далее...]</a></p>
+        </div>
+
+        <!-- НОВЫЙ ДЕКОР: разделитель -->
+        <div class="divider">
+            <img src="divider.gif" alt="---" style="max-width:100%;">
+            <span class="blink" style="color:#00ff00; font-weight:bold;"> АРХИВ 2007–2012 </span>
+            <img src="divider.gif" alt="---" style="max-width:100%;">
+        </div>
+
+        <!-- Карточка 4 (НОВАЯ - 2007) -->
+        <div class="theory-card">
+            <div class="date">03.11.2007 // 02:14</div>
+            <h3>Сэнди Шорс: подземные туннели под торговым центром?</h3>
+            <p>Наши информаторы сообщают о странных звуках под старым торговым центром. Официальные власти говорят о «ремонте канализации», но мы получили <span class="red-text">схемы</span>, на которых видны <span class="blue-text">пустоты глубиной 40 метров</span>. Что они там прячут? <a href="404.html" target="_blank">[Читать далее...]</a></p>
+            <div class="old-post-note">⚠ АРХИВНАЯ ЗАПИСЬ. СЕРВЕР ХРАНЕНИЯ ДАННЫХ НЕДОСТУПЕН (ОШИБКА 404).</div>
+        </div>
+
+        <!-- Карточка 5 (НОВАЯ - 2012) -->
+        <div class="theory-card">
+            <div class="date">21.06.2012 // 03:33</div>
+            <h3>Конец света 2012: почему календарь майя соврал?</h3>
+            <p>Все ждали 21.12.2012. Ничего не произошло. <span class="red-text">Или произошло?</span> Наши источники утверждают, что «сдвиг» был, но его <span class="blue-text">замаскировали</span> под сбой телевещания. Мы нашли записи с помехами. <a href="404.html" target="_blank">[Читать далее...]</a></p>
+            <div class="old-post-note">⚠ АРХИВНАЯ ЗАПИСЬ. СЕРВЕР ХРАНЕНИЯ ДАННЫХ НЕДОСТУПЕН (ОШИБКА 404).</div>
+        </div>
+
+        <!-- НОВЫЙ ДЕКОР: сайдбар-заглушка -->
+        <div class="sidebar-box">
+            <h4>Наши партнёры</h4>
+            <ul>
+                <li><a href="404.html" target="_blank">X-Files Archive</a> (мёртв)</li>
+                <li><a href="404.html" target="_blank">Sandy Shores Truth</a> (мёртв)</li>
+                <li><a href="404.html" target="_blank">Reptilian Watch</a> (мёртв)</li>
+                <li><a href="404.html" target="_blank">MIB Leaks</a> (мёртв)</li>
+            </ul>
+            <div style="margin-top:8px; font-size:10px; color:#ff0000;">
+                * все ссылки ведут в никуда. так же, как и наша борьба.
+            </div>
+        </div>
+
+        <!-- НОВЫЙ ДЕКОР: счётчик и бейджи -->
+        <div class="counter-box">
+            Вы посетитель № <span class="digits">0001337</span><br>
+            <span style="font-size:10px; color:#ffcc66;">(счётчик сломан с 2013 года)</span>
+            <div style="margin-top:8px;">
+                <span class="badge88">NETSCAPE NOW!</span>
+                <span class="badge88">HTML 3.2</span>
+                <span class="badge88">Y2K SURVIVOR</span>
+                <span class="badge88">NO JS</span>
+                <span class="badge88">MADE IN NOTEPAD</span>
+            </div>
+        </div>
+
+        <!-- НОВЫЙ ДЕКОР: подписка на рассылку -->
+        <div class="email-box">
+            <b>ПОДПИШИСЬ НА НАШУ РАССЫЛКУ!</b><br>
+            <span style="font-size:10px;">(мы пришлём тебе 0 писем, потому что сервер умер)</span><br><br>
+            <input type="text" placeholder="твой e-mail" size="20">
+            <input type="button" value="ПОДПИСАТЬСЯ" onclick="alert('ОШИБКА 404: сервер рассылки не найден.');">
+        </div>
+
+        <!-- Декор: гифка "подпись" -->
+        <div style="text-align:center; margin:15px 0;">
+            <img src="email.gif" alt="e-mail" style="max-width:120px;">
+            <span class="blink" style="color:#ff00ff; font-weight:bold;"> ПИШИТЕ НАМ! </span>
+            <img src="email.gif" alt="e-mail" style="max-width:120px;">
         </div>
     </div>
 
     <footer>
         <p>&copy; 2004–2026 independent-source. Все теории являются вымыслом, если не доказано обратное.</p>
         <p>Сайт оптимизирован для Netscape Navigator 4.0</p>
+        <p style="margin-top:8px; font-size:10px; color:#ff00ff;">
+            <span class="blink">★</span> ЛУЧШЕ СМОТРЕТЬ ПРИ РАЗРЕШЕНИИ 800×600 <span class="blink">★</span>
+        </p>
     </footer>
 </div>
 
 <!-- ТУТ ТВОЙ ЧАТ, ЗАКРЕПЛЕННЫЙ СПРАВА ВНИЗУ -->
 <div class="chat-widget">
     <script id="cid0020000457917151444" data-cfasync="false" async src="//st.chatango.com/js/gz/emb.js" style="width: 345px;height: 445px;">{"handle":"theoryindependent","arch":"js","styles":{"a":"ffcc66","b":100,"c":"000000","d":"000000","e":"ffffff","h":"ffffff","k":"ffcc66","l":"ffcc66","m":"ffcc66","p":"10","q":"ffcc66","r":100,"sbc":"bbbbbb","surl":0,"fwtickm":1}}</script>
-
+</div>
 </body>
 </html>
