@@ -5,71 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>THEORIES BY INDEPENDENT-SOURCE</title>
     <style>
-        /* ОСНОВА */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body { height: 100%; }
         body { 
-            background: #000; 
+            background: #000 url('Fon.gif') repeat;
+            background-attachment: fixed;
             color: #000; 
             font: 13px Tahoma, Arial, sans-serif; 
             line-height: 1.5;
             overflow-x: hidden;
-            /* убираем background-attachment: fixed, фон теперь в слоях */
+            position: relative;
         }
 
-        /* ===== ПАРАЛЛАКС-СЛОИ НА ЗАДНЕМ ФОНЕ ===== */
-        .parallax-bg {
+        /* ===== МАЛЕНЬКИЕ ГИФКИ НА ФОНЕ (фиксированные точки) ===== */
+        .bg-gif {
             position: fixed;
-            inset: 0;              /* top:0; right:0; bottom:0; left:0 */
-            z-index: -1;
-            pointer-events: none;   /* чтобы не мешали кликам */
-            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+            image-rendering: pixelated;
+            opacity: 0.8;
         }
-        .parallax-layer {
-            position: absolute;
-            inset: -10%;           /* чуть больше экрана, чтобы не было краёв при сдвиге */
-            background-repeat: repeat;
-            background-position: center;
-            will-change: transform;
-            opacity: 0.55;
+        /* 1.gif — левый верхний угол, маленькая */
+        .gif-1 {
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            animation: float1 18s ease-in-out infinite;
         }
-        /* Слой 1 — 1.gif (самый дальний, движется медленнее всех) */
-        .layer-1 {
-            background-image: url('1.gif');
-            background-size: 420px auto;
-            opacity: 0.35;
+        /* 2.gif — правый нижний угол */
+        .gif-2 {
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            animation: float2 22s ease-in-out infinite;
         }
-        /* Слой 2 — 2.gif (средний) */
-        .layer-2 {
-            background-image: url('2.gif');
-            background-size: 360px auto;
-            opacity: 0.45;
+        /* alien.gif — правый верхний угол, чуть больше */
+        .gif-alien {
+            top: 40px;
+            right: 40px;
+            width: 55px;
+            animation: float3 15s ease-in-out infinite;
         }
-        /* Слой 3 — alien.gif (ближе всех, движется быстрее, но всё равно медленнее скролла) */
-        .layer-3 {
-            background-image: url('alien.gif');
-            background-size: 260px auto;
-            opacity: 0.55;
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(10px, 8px); }
         }
-        /* Лёгкое «дыхание» слоёв, чтобы гифки не казались статичными */
-        @keyframes drift1 {
-            0%   { transform: translate3d(0, 0, 0); }
-            50%  { transform: translate3d(-30px, -20px, 0); }
-            100% { transform: translate3d(0, 0, 0); }
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-12px, -6px); }
         }
-        @keyframes drift2 {
-            0%   { transform: translate3d(0, 0, 0); }
-            50%  { transform: translate3d(25px, 15px, 0); }
-            100% { transform: translate3d(0, 0, 0); }
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-8px, 10px); }
         }
-        @keyframes drift3 {
-            0%   { transform: translate3d(0, 0, 0); }
-            50%  { transform: translate3d(-15px, 25px, 0); }
-            100% { transform: translate3d(0, 0, 0); }
-        }
-        .layer-1 { animation: drift1 40s ease-in-out infinite; }
-        .layer-2 { animation: drift2 30s ease-in-out infinite; }
-        .layer-3 { animation: drift3 22s ease-in-out infinite; }
 
         /* ===== ССЫЛКИ ===== */
         a { color: #ff00ff; text-decoration: underline; font-weight: bold; text-shadow: 1px 1px 0 #000; }
@@ -78,7 +66,7 @@
         /* ===== ОБЕРТКА ===== */
         .wrapper { 
             width: 850px; margin: 0 auto; 
-            background: rgba(0, 0, 0, 0.72);
+            background: rgba(0, 0, 0, 0.78);
             border-left: 5px solid #ffcc66; 
             border-right: 5px solid #ffcc66; 
             min-height: 100vh; position: relative;
@@ -89,7 +77,8 @@
         /* ===== ШАПКА ===== */
         header { 
             border-bottom: 5px double #ffcc66; padding: 15px; 
-            background: rgba(0, 0, 0, 0.8); text-align: center;
+            background: rgba(0, 0, 0, 0.85); text-align: center;
+            position: relative;
         }
         header h1 { 
             font: 28px 'Courier New', monospace; color: #ffff00; 
@@ -97,9 +86,16 @@
             text-shadow: 0 0 10px #ff00ff, 2px 2px 0 #ff0000;
         }
         header p { font-size: 12px; color: #00ff00; margin-top: 5px; font-style: italic; font-weight: bold; }
+        /* construct.gif — маленькая, справа в шапке */
+        .gif-construct {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            width: 48px;
+        }
 
         /* ===== КОНТЕНТ ===== */
-        .content-area { padding: 20px; }
+        .content-area { padding: 20px; position: relative; }
         
         /* ===== БЕГУЩАЯ СТРОКА ===== */
         .marquee-box {
@@ -119,7 +115,7 @@
             text-shadow: 2px 2px 0 #000;
         }
         
-        /* ===== КАРТОЧКИ ТЕОРИЙ ===== */
+        /* ===== КАРТОЧКИ ===== */
         .theory-card { 
             border: 3px outset #ffcc66; background: rgba(255, 255, 204, 0.9);
             padding: 15px; margin-bottom: 20px; 
@@ -139,33 +135,46 @@
         }
         .theory-card p { font-size: 13px; color: #000; }
         
-        /* Выделения */
         .red-text { color: #ff0000; font-weight: bold; background: #ffff00; }
         .blue-text { color: #0000ff; font-weight: bold; font-style: italic; }
 
-        /* ===== ГИФКИ И ДЕКОР ===== */
+        /* картинки в карточках — маленькие */
         .decor-img {
             float: right;
-            margin-left: 15px;
-            border: 3px ridge #ff00ff;
-            max-width: 120px;
+            margin-left: 12px;
+            border: 2px ridge #ff00ff;
+            max-width: 64px;
             background: #000;
         }
 
-        /* ===== НОВЫЙ ДЕКОР ===== */
-        .blink { animation: blink 1s step-start infinite; }
-        @keyframes blink { 50% { opacity: 0; } }
-
+        /* ===== РАЗДЕЛИТЕЛИ ===== */
         .divider {
             text-align: center;
-            margin: 20px 0;
+            margin: 15px 0;
             border-top: 2px dashed #ff00ff;
             border-bottom: 2px dashed #ff00ff;
-            padding: 5px;
+            padding: 4px;
             background: rgba(0, 0, 0, 0.6);
         }
-        .divider img { vertical-align: middle; }
+        .divider img { vertical-align: middle; width: 120px; }
 
+        /* ===== МАЛЕНЬКИЕ ГИФКИ В ТОЧКАХ КОНТЕНТА ===== */
+        .gif-inline {
+            display: inline-block;
+            vertical-align: middle;
+            width: 32px;
+            margin: 0 4px;
+        }
+        .gif-corner {
+            position: absolute;
+            width: 44px;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+        .gif-corner.left { left: -26px; }
+        .gif-corner.right { right: -26px; }
+
+        /* ===== САЙДБАР / СЧЁТЧИК / ПОДПИСКА ===== */
         .sidebar-box {
             border: 3px ridge #00ff00;
             background: rgba(0, 0, 0, 0.85);
@@ -248,14 +257,25 @@
             padding-top: 4px;
         }
 
+        .blink { animation: blink 1s step-start infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
         /* ===== ПОДВАЛ ===== */
         footer { 
             border-top: 5px double #ffcc66; padding: 15px 20px; text-align: center; 
             font-size: 11px; color: #ffff00; background: rgba(0, 0, 0, 0.9); margin-top: 20px; 
             font-weight: bold;
+            position: relative;
+        }
+        /* email.gif в подвале — маленькая */
+        .gif-footer-email {
+            position: absolute;
+            bottom: 8px;
+            right: 10px;
+            width: 40px;
         }
 
-        /* ===== ЗАКРЕПЛЕННЫЙ ЧАТ ===== */
+        /* ===== ЧАТ ===== */
         .chat-widget {
             position: fixed;
             bottom: 20px;
@@ -269,24 +289,23 @@
 </head>
 <body>
 
-<!-- ===== ПАРАЛЛАКС-ФОН (1.gif, 2.gif, alien.gif) ===== -->
-<div class="parallax-bg" aria-hidden="true">
-    <div class="parallax-layer layer-1"></div>
-    <div class="parallax-layer layer-2"></div>
-    <div class="parallax-layer layer-3"></div>
-</div>
+<!-- ===== МАЛЕНЬКИЕ ГИФКИ В ФИКСИРОВАННЫХ ТОЧКАХ ФОНА ===== -->
+<img src="1.gif" class="bg-gif gif-1" alt="">
+<img src="2.gif" class="bg-gif gif-2" alt="">
+<img src="alien.gif" class="bg-gif gif-alien" alt="">
 
 <div class="wrapper">
     <header>
         <h1>Theories by independent-source</h1>
         <p>Осторожно: нецензурная лексика и нездоровые идеи</p>
-        <!-- construct.gif в шапке -->
-        <div style="margin-top:10px;">
-            <img src="construct.gif" alt="Under construction" style="max-width:200px;">
-        </div>
+        <img src="construct.gif" class="gif-construct" alt="under construction">
     </header>
 
     <div class="content-area">
+
+        <!-- маленькая гифка у левого края контента -->
+        <img src="alien.gif" class="gif-corner left" style="top: 120px;" alt="">
+
         <!-- Бегущая строка -->
         <div class="marquee-box">
             <marquee scrollamount="5">ВНИМАНИЕ! ВСЕ ТЕОРИИ ЯВЛЯЮТСЯ ПРАВДОЙ! НЕ ДОВЕРЯЙТЕ ПРАВИТЕЛЬСТВУ! ПРОВЕРЯЙТЕ ФАКТЫ! СВОБОДА СЛОВУ! THE TRUTH IS OUT THERE!</marquee>
@@ -294,13 +313,13 @@
 
         <!-- divider.gif -->
         <div class="divider">
-            <img src="divider.gif" alt="---" style="max-width:100%;">
+            <img src="divider.gif" alt="---">
             <span class="blink" style="color:#ff00ff; font-weight:bold;"> ★ СВЕЖИЕ УТЕЧКИ ★ </span>
-            <img src="divider.gif" alt="---" style="max-width:100%;">
+            <img src="divider.gif" alt="---">
         </div>
 
         <h2 class="page-title">Теории и Слухи</h2>
-        
+
         <!-- Карточка 1 -->
         <div class="theory-card">
             <img src="eye.png" class="decor-img" alt="Всевидящее Око">
@@ -326,9 +345,9 @@
 
         <!-- divider.gif -->
         <div class="divider">
-            <img src="divider.gif" alt="---" style="max-width:100%;">
+            <img src="divider.gif" alt="---">
             <span class="blink" style="color:#00ff00; font-weight:bold;"> АРХИВ 2007–2012 </span>
-            <img src="divider.gif" alt="---" style="max-width:100%;">
+            <img src="divider.gif" alt="---">
         </div>
 
         <!-- Карточка 4 (2007) -->
@@ -347,6 +366,9 @@
             <div class="old-post-note">⚠ АРХИВНАЯ ЗАПИСЬ. СЕРВЕР ХРАНЕНИЯ ДАННЫХ НЕДОСТУПЕН (ОШИБКА 404).</div>
         </div>
 
+        <!-- маленькая гифка у правого края контента -->
+        <img src="2.gif" class="gif-corner right" style="top: 520px;" alt="">
+
         <!-- Сайдбар -->
         <div class="sidebar-box">
             <h4>Наши партнёры</h4>
@@ -361,7 +383,7 @@
             </div>
         </div>
 
-        <!-- Счётчик и бейджи -->
+        <!-- Счётчик -->
         <div class="counter-box">
             Вы посетитель № <span class="digits">0001337</span><br>
             <span style="font-size:10px; color:#ffcc66;">(счётчик сломан с 2013 года)</span>
@@ -382,11 +404,11 @@
             <input type="button" value="ПОДПИСАТЬСЯ" onclick="alert('ОШИБКА 404: сервер рассылки не найден.');">
         </div>
 
-        <!-- email.gif -->
-        <div style="text-align:center; margin:15px 0;">
-            <img src="email.gif" alt="e-mail" style="max-width:120px;">
-            <span class="blink" style="color:#ff00ff; font-weight:bold;"> ПИШИТЕ НАМ! </span>
-            <img src="email.gif" alt="e-mail" style="max-width:120px;">
+        <!-- email.gif внизу контента -->
+        <div style="text-align:center; margin:12px 0;">
+            <img src="email.gif" alt="e-mail" style="width:36px; vertical-align:middle;">
+            <span class="blink" style="color:#ff00ff; font-weight:bold; margin:0 6px;"> ПИШИТЕ НАМ! </span>
+            <img src="email.gif" alt="e-mail" style="width:36px; vertical-align:middle;">
         </div>
     </div>
 
@@ -396,6 +418,7 @@
         <p style="margin-top:8px; font-size:10px; color:#ff00ff;">
             <span class="blink">★</span> ЛУЧШЕ СМОТРЕТЬ ПРИ РАЗРЕШЕНИИ 800×600 <span class="blink">★</span>
         </p>
+        <img src="email.gif" class="gif-footer-email" alt="">
     </footer>
 </div>
 
