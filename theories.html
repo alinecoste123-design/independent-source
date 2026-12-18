@@ -6,79 +6,30 @@
     <title>THEORIES BY INDEPENDENT-SOURCE</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html, body { height: 100%; }
         body { 
-            background: #000 url('Fon.gif') repeat;
-            background-attachment: fixed;
+            background: #000 url('Fon.gif') repeat fixed; 
             color: #000; 
             font: 13px Tahoma, Arial, sans-serif; 
             line-height: 1.5;
             overflow-x: hidden;
-            position: relative;
         }
-
-        /* ===== МАЛЕНЬКИЕ ГИФКИ НА ФОНЕ (фиксированные точки) ===== */
-        .bg-gif {
-            position: fixed;
-            z-index: 0;
-            pointer-events: none;
-            image-rendering: pixelated;
-            opacity: 0.8;
-        }
-        /* 1.gif — левый верхний угол, маленькая */
-        .gif-1 {
-            top: 20px;
-            left: 20px;
-            width: 60px;
-            animation: float1 18s ease-in-out infinite;
-        }
-        /* 2.gif — правый нижний угол */
-        .gif-2 {
-            bottom: 30px;
-            right: 30px;
-            width: 70px;
-            animation: float2 22s ease-in-out infinite;
-        }
-        /* alien.gif — правый верхний угол, чуть больше */
-        .gif-alien {
-            top: 40px;
-            right: 40px;
-            width: 55px;
-            animation: float3 15s ease-in-out infinite;
-        }
-        @keyframes float1 {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(10px, 8px); }
-        }
-        @keyframes float2 {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(-12px, -6px); }
-        }
-        @keyframes float3 {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(-8px, 10px); }
-        }
-
-        /* ===== ССЫЛКИ ===== */
+        
         a { color: #ff00ff; text-decoration: underline; font-weight: bold; text-shadow: 1px 1px 0 #000; }
         a:hover { color: #ffff00; background: #0000ff; text-decoration: none; }
 
-        /* ===== ОБЕРТКА ===== */
         .wrapper { 
             width: 850px; margin: 0 auto; 
-            background: rgba(0, 0, 0, 0.78);
+            background: rgba(0, 0, 0, 0.75); 
             border-left: 5px solid #ffcc66; 
             border-right: 5px solid #ffcc66; 
-            min-height: 100vh; position: relative;
+            min-height: 100vh; 
+            position: relative;
             box-shadow: 0 0 30px #ff00ff;
-            z-index: 1;
         }
 
-        /* ===== ШАПКА ===== */
         header { 
             border-bottom: 5px double #ffcc66; padding: 15px; 
             background: rgba(0, 0, 0, 0.85); text-align: center;
-            position: relative;
         }
         header h1 { 
             font: 28px 'Courier New', monospace; color: #ffff00; 
@@ -86,18 +37,9 @@
             text-shadow: 0 0 10px #ff00ff, 2px 2px 0 #ff0000;
         }
         header p { font-size: 12px; color: #00ff00; margin-top: 5px; font-style: italic; font-weight: bold; }
-        /* construct.gif — маленькая, справа в шапке */
-        .gif-construct {
-            position: absolute;
-            top: 8px;
-            right: 10px;
-            width: 48px;
-        }
 
-        /* ===== КОНТЕНТ ===== */
         .content-area { padding: 20px; position: relative; }
         
-        /* ===== БЕГУЩАЯ СТРОКА ===== */
         .marquee-box {
             background: #0000ff;
             color: #ffff00;
@@ -107,7 +49,6 @@
             border: 2px dashed #ff00ff;
         }
 
-        /* ===== ЗАГОЛОВОК РАЗДЕЛА ===== */
         .page-title { 
             font-size: 24px; color: #ffcc66; margin-bottom: 20px; 
             border-bottom: 3px dotted #ff00ff; padding-bottom: 5px; 
@@ -115,13 +56,14 @@
             text-shadow: 2px 2px 0 #000;
         }
         
-        /* ===== КАРТОЧКИ ===== */
         .theory-card { 
-            border: 3px outset #ffcc66; background: rgba(255, 255, 204, 0.9);
-            padding: 15px; margin-bottom: 20px; 
+            border: 3px outset #ffcc66; 
+            background: rgba(255, 255, 204, 0.92); 
+            padding: 15px; 
+            margin-bottom: 20px; 
             position: relative;
         }
-        .theory-card:hover { border-style: inset; background: rgba(255, 255, 153, 0.95); }
+        .theory-card:hover { border-style: inset; background: rgba(255, 255, 153, 0.96); }
         
         .theory-card .date { 
             font-size: 10px; color: #ff0000; margin-bottom: 5px; 
@@ -138,144 +80,51 @@
         .red-text { color: #ff0000; font-weight: bold; background: #ffff00; }
         .blue-text { color: #0000ff; font-weight: bold; font-style: italic; }
 
-        /* картинки в карточках — маленькие */
-        .decor-img {
-            float: right;
-            margin-left: 12px;
-            border: 2px ridge #ff00ff;
-            max-width: 64px;
-            background: #000;
-        }
-
-        /* ===== РАЗДЕЛИТЕЛИ ===== */
-        .divider {
-            text-align: center;
-            margin: 15px 0;
-            border-top: 2px dashed #ff00ff;
-            border-bottom: 2px dashed #ff00ff;
-            padding: 4px;
-            background: rgba(0, 0, 0, 0.6);
-        }
-        .divider img { vertical-align: middle; width: 120px; }
-
-        /* ===== МАЛЕНЬКИЕ ГИФКИ В ТОЧКАХ КОНТЕНТА ===== */
-        .gif-inline {
-            display: inline-block;
-            vertical-align: middle;
-            width: 32px;
-            margin: 0 4px;
-        }
-        .gif-corner {
+        /* ПЛАВАЮЩИЕ КАРТИНКИ-НАКЛЕЙКИ ЗА ПРЕДЕЛАМИ КАРТОЧЕК */
+        .sticker {
             position: absolute;
-            width: 44px;
-            opacity: 0.85;
+            z-index: 50;
+            border: none;
+            background: transparent;
+            filter: drop-shadow(0 0 8px #ff00ff);
             pointer-events: none;
-        }
-        .gif-corner.left { left: -26px; }
-        .gif-corner.right { right: -26px; }
-
-        /* ===== САЙДБАР / СЧЁТЧИК / ПОДПИСКА ===== */
-        .sidebar-box {
-            border: 3px ridge #00ff00;
-            background: rgba(0, 0, 0, 0.85);
-            color: #00ff00;
-            padding: 10px;
-            margin-bottom: 20px;
-            font-size: 12px;
-        }
-        .sidebar-box h4 {
-            color: #ffff00;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-            border-bottom: 1px dotted #ff00ff;
-            padding-bottom: 4px;
-        }
-        .sidebar-box ul { list-style: none; }
-        .sidebar-box li { margin: 4px 0; }
-        .sidebar-box li::before { content: "► "; color: #ff00ff; }
-
-        .counter-box {
-            text-align: center;
-            border: 2px inset #ffcc66;
-            background: #000;
-            padding: 8px;
-            margin: 15px 0;
-            color: #00ff00;
-            font-family: 'Courier New', monospace;
-            font-weight: bold;
-        }
-        .counter-box .digits {
-            background: #111;
-            color: #00ff00;
-            padding: 2px 6px;
-            border: 1px solid #00ff00;
-            letter-spacing: 3px;
+            animation: floatSticker 3s ease-in-out infinite alternate;
         }
 
-        .badge88 {
-            display: inline-block;
-            margin: 3px;
-            border: 1px solid #ffcc66;
-            background: #000;
-            color: #ffff00;
-            font-size: 10px;
-            padding: 2px 5px;
-            font-family: 'Courier New', monospace;
+        .sticker-eye {
+            top: 95px;
+            left: -75px;
+            width: 115px;
+            transform: rotate(-14deg);
         }
 
-        .email-box {
-            text-align: center;
-            border: 2px dashed #ff00ff;
-            padding: 10px;
-            margin: 15px 0;
-            background: rgba(0, 0, 0, 0.8);
-            color: #ffff00;
-            font-size: 12px;
-        }
-        .email-box input[type="text"] {
-            background: #000;
-            border: 1px solid #00ff00;
-            color: #00ff00;
-            padding: 3px;
-            font-family: 'Courier New', monospace;
-        }
-        .email-box input[type="button"] {
-            background: #0000ff;
-            color: #ffff00;
-            border: 2px outset #ffcc66;
-            padding: 3px 8px;
-            font-weight: bold;
-            cursor: pointer;
+        .sticker-planet {
+            top: 310px;
+            right: -85px;
+            width: 145px;
+            transform: rotate(18deg);
+            animation-delay: 0.7s;
         }
 
-        .old-post-note {
-            font-size: 10px;
-            color: #ff0000;
-            font-style: italic;
-            margin-top: 8px;
-            border-top: 1px dotted #ff0000;
-            padding-top: 4px;
+        .sticker-baby {
+            top: 590px;
+            left: -82px;
+            width: 105px;
+            transform: rotate(8deg);
+            animation-delay: 1.2s;
         }
 
-        .blink { animation: blink 1s step-start infinite; }
-        @keyframes blink { 50% { opacity: 0; } }
+        @keyframes floatSticker {
+            0% { margin-top: 0px; filter: drop-shadow(0 0 6px #ff00ff); }
+            100% { margin-top: -12px; filter: drop-shadow(0 0 14px #ffff00); }
+        }
 
-        /* ===== ПОДВАЛ ===== */
         footer { 
             border-top: 5px double #ffcc66; padding: 15px 20px; text-align: center; 
             font-size: 11px; color: #ffff00; background: rgba(0, 0, 0, 0.9); margin-top: 20px; 
             font-weight: bold;
-            position: relative;
-        }
-        /* email.gif в подвале — маленькая */
-        .gif-footer-email {
-            position: absolute;
-            bottom: 8px;
-            right: 10px;
-            width: 40px;
         }
 
-        /* ===== ЧАТ ===== */
         .chat-widget {
             position: fixed;
             bottom: 20px;
@@ -285,146 +134,68 @@
             border: 4px ridge #ffcc66;
             box-shadow: 5px 5px 0 #ff00ff;
         }
+
+        /* Чтобы на узких экранах наклейки не обрезались */
+        @media (max-width: 1050px) {
+            .sticker-eye { left: 5px; top: 5px; width: 70px; }
+            .sticker-planet { right: 5px; top: 180px; width: 80px; }
+            .sticker-baby { left: 5px; top: 500px; width: 65px; }
+        }
     </style>
 </head>
 <body>
-
-<!-- ===== МАЛЕНЬКИЕ ГИФКИ В ФИКСИРОВАННЫХ ТОЧКАХ ФОНА ===== -->
-<img src="1.gif" class="bg-gif gif-1" alt="">
-<img src="2.gif" class="bg-gif gif-2" alt="">
-<img src="alien.gif" class="bg-gif gif-alien" alt="">
-
 <div class="wrapper">
+    <!-- Наклейки по краям сайта -->
+    <img src="eye.png" class="sticker sticker-eye" alt="Всевидящее Око">
+    <img src="Planet.png" class="sticker sticker-planet" alt="Планета">
+    <img src="baby.gif" class="sticker sticker-baby" alt="Dancing Baby">
+
     <header>
         <h1>Theories by independent-source</h1>
         <p>Осторожно: нецензурная лексика и нездоровые идеи</p>
-        <img src="construct.gif" class="gif-construct" alt="under construction">
     </header>
 
     <div class="content-area">
-
-        <!-- маленькая гифка у левого края контента -->
-        <img src="alien.gif" class="gif-corner left" style="top: 120px;" alt="">
-
-        <!-- Бегущая строка -->
         <div class="marquee-box">
             <marquee scrollamount="5">ВНИМАНИЕ! ВСЕ ТЕОРИИ ЯВЛЯЮТСЯ ПРАВДОЙ! НЕ ДОВЕРЯЙТЕ ПРАВИТЕЛЬСТВУ! ПРОВЕРЯЙТЕ ФАКТЫ! СВОБОДА СЛОВУ! THE TRUTH IS OUT THERE!</marquee>
         </div>
 
-        <!-- divider.gif -->
-        <div class="divider">
-            <img src="divider.gif" alt="---">
-            <span class="blink" style="color:#ff00ff; font-weight:bold;"> ★ СВЕЖИЕ УТЕЧКИ ★ </span>
-            <img src="divider.gif" alt="---">
-        </div>
-
         <h2 class="page-title">Теории и Слухи</h2>
-
-        <!-- Карточка 1 -->
+        
         <div class="theory-card">
-            <img src="eye.png" class="decor-img" alt="Всевидящее Око">
             <div class="date">09.02.2009 // 23:59</div>
             <h3>Правительство скрывает правду о вышках 5G в Сэнди Шорс?</h3>
-            <p>Местные жители жалуются на странный шум. Наши источники утверждают, что это не просто вышки связи. <span class="red-text">ВНИМАНИЕ:</span> мы получили доказательства, что они передают сигналы для <span class="blue-text">контроля разума</span>. Читайте подробности в нашем закрытом архиве. <a href="404.html" target="_blank">[Читать далее...]</a></p>
+            <p>Местные жители жалуются на странный шум. Наши источники утверждают, что это не просто вышки связи. <span class="red-text">ВНИМАНИЕ:</span> мы получили доказательства, что они передают сигналы для <span class="blue-text">контроля разума</span>. Читайте подробности в нашем закрытом архиве. <a href="#">[Читать далее...]</a></p>
         </div>
 
-        <!-- Карточка 2 -->
         <div class="theory-card">
-            <img src="Planet.png" class="decor-img" alt="Планета">
             <div class="date">12.08.2010 // 12:00</div>
             <h3>Барак Обама — не человек? Анализ его речей</h3>
-            <p>Мы проанализировали записи его выступлений. Слишком ровный пульс. Слишком идеальная дикция. <span class="red-text">Совпадение? Не думаем.</span> Возможно, он — рептилоид, или продукт секретной программы. <span class="blue-text">Наши источники молчат.</span> Мы будем следить за ним. <a href="404.html" target="_blank">[Читать далее...]</a></p>
+            <p>Мы проанализировали записи его выступлений. Слишком ровный пульс. Слишком идеальная дикция. <span class="red-text">Совпадение? Не думаем.</span> Возможно, он — рептилоид, или продукт секретной программы. <span class="blue-text">Наши источники молчат.</span> Мы будем следить за ним. <a href="#">[Читать далее...]</a></p>
         </div>
 
-        <!-- Карточка 3 -->
         <div class="theory-card">
             <div class="date">07.12.2006 // 04:20</div>
             <h3>Кто на самом деле взорвал статую на пляже?</h3>
-            <p>Официальная версия — несчастный случай. Но мы-то знаем, что это был <span class="red-text">спланированный акт</span>, чтобы отвлечь внимание от <span class="blue-text">тайных раскопок</span> под городом. Наши люди уже на месте. <a href="404.html" target="_blank">[Читать далее...]</a></p>
+            <p>Официальная версия — несчастный случай. Но мы-то знаем, что это был <span class="red-text">спланированный акт</span>, чтобы отвлечь внимание от <span class="blue-text">тайных раскопок</span> под городом. Наши люди уже на месте. <a href="#">[Читать далее...]</a></p>
         </div>
 
-        <!-- divider.gif -->
-        <div class="divider">
-            <img src="divider.gif" alt="---">
-            <span class="blink" style="color:#00ff00; font-weight:bold;"> АРХИВ 2007–2012 </span>
-            <img src="divider.gif" alt="---">
-        </div>
-
-        <!-- Карточка 4 (2007) -->
         <div class="theory-card">
             <div class="date">03.11.2007 // 02:14</div>
             <h3>Сэнди Шорс: подземные туннели под торговым центром?</h3>
-            <p>Наши информаторы сообщают о странных звуках под старым торговым центром. Официальные власти говорят о «ремонте канализации», но мы получили <span class="red-text">схемы</span>, на которых видны <span class="blue-text">пустоты глубиной 40 метров</span>. Что они там прячут? <a href="404.html" target="_blank">[Читать далее...]</a></p>
-            <div class="old-post-note">⚠ АРХИВНАЯ ЗАПИСЬ. СЕРВЕР ХРАНЕНИЯ ДАННЫХ НЕДОСТУПЕН (ОШИБКА 404).</div>
-        </div>
-
-        <!-- Карточка 5 (2012) -->
-        <div class="theory-card">
-            <div class="date">21.06.2012 // 03:33</div>
-            <h3>Конец света 2012: почему календарь майя соврал?</h3>
-            <p>Все ждали 21.12.2012. Ничего не произошло. <span class="red-text">Или произошло?</span> Наши источники утверждают, что «сдвиг» был, но его <span class="blue-text">замаскировали</span> под сбой телевещания. Мы нашли записи с помехами. <a href="404.html" target="_blank">[Читать далее...]</a></p>
-            <div class="old-post-note">⚠ АРХИВНАЯ ЗАПИСЬ. СЕРВЕР ХРАНЕНИЯ ДАННЫХ НЕДОСТУПЕН (ОШИБКА 404).</div>
-        </div>
-
-        <!-- маленькая гифка у правого края контента -->
-        <img src="2.gif" class="gif-corner right" style="top: 520px;" alt="">
-
-        <!-- Сайдбар -->
-        <div class="sidebar-box">
-            <h4>Наши партнёры</h4>
-            <ul>
-                <li><a href="404.html" target="_blank">X-Files Archive</a> (мёртв)</li>
-                <li><a href="404.html" target="_blank">Sandy Shores Truth</a> (мёртв)</li>
-                <li><a href="404.html" target="_blank">Reptilian Watch</a> (мёртв)</li>
-                <li><a href="404.html" target="_blank">MIB Leaks</a> (мёртв)</li>
-            </ul>
-            <div style="margin-top:8px; font-size:10px; color:#ff0000;">
-                * все ссылки ведут в никуда. так же, как и наша борьба.
-            </div>
-        </div>
-
-        <!-- Счётчик -->
-        <div class="counter-box">
-            Вы посетитель № <span class="digits">0001337</span><br>
-            <span style="font-size:10px; color:#ffcc66;">(счётчик сломан с 2013 года)</span>
-            <div style="margin-top:8px;">
-                <span class="badge88">NETSCAPE NOW!</span>
-                <span class="badge88">HTML 3.2</span>
-                <span class="badge88">Y2K SURVIVOR</span>
-                <span class="badge88">NO JS</span>
-                <span class="badge88">MADE IN NOTEPAD</span>
-            </div>
-        </div>
-
-        <!-- Подписка -->
-        <div class="email-box">
-            <b>ПОДПИШИСЬ НА НАШУ РАССЫЛКУ!</b><br>
-            <span style="font-size:10px;">(мы пришлём тебе 0 писем, потому что сервер умер)</span><br><br>
-            <input type="text" placeholder="твой e-mail" size="20">
-            <input type="button" value="ПОДПИСАТЬСЯ" onclick="alert('ОШИБКА 404: сервер рассылки не найден.');">
-        </div>
-
-        <!-- email.gif внизу контента -->
-        <div style="text-align:center; margin:12px 0;">
-            <img src="email.gif" alt="e-mail" style="width:36px; vertical-align:middle;">
-            <span class="blink" style="color:#ff00ff; font-weight:bold; margin:0 6px;"> ПИШИТЕ НАМ! </span>
-            <img src="email.gif" alt="e-mail" style="width:36px; vertical-align:middle;">
+            <p>Наши информаторы сообщают о странных звуках под старым торговым центром. Официальные власти говорят о «ремонте канализации», но мы получили <span class="red-text">схемы</span>, на которых видны <span class="blue-text">пустоты глубиной 40 метров</span>. Что они там прячут? <a href="#">[Читать далее...]</a></p>
         </div>
     </div>
 
     <footer>
         <p>&copy; 2004–2026 independent-source. Все теории являются вымыслом, если не доказано обратное.</p>
         <p>Сайт оптимизирован для Netscape Navigator 4.0</p>
-        <p style="margin-top:8px; font-size:10px; color:#ff00ff;">
-            <span class="blink">★</span> ЛУЧШЕ СМОТРЕТЬ ПРИ РАЗРЕШЕНИИ 800×600 <span class="blink">★</span>
-        </p>
-        <img src="email.gif" class="gif-footer-email" alt="">
     </footer>
 </div>
 
-<!-- ЧАТ -->
 <div class="chat-widget">
-    <script id="cid0020000457917151444" data-cfasync="false" async src="//st.chatango.com/js/gz/emb.js" style="width: 345px;height: 445px;">{"handle":"theoryindependent","arch":"js","styles":{"a":"ffcc66","b":100,"c":"000000","d":"000000","e":"ffffff","h":"ffffff","k":"ffcc66","l":"ffcc66","m":"ffcc66","p":"10","q":"ffcc66","r":100,"sbc":"bbbbbb","surl":0,"fwtickm":1}}</script>
+    <script id="cid0020000457828231896" data-cfasync="false" async src="//st.chatango.com/js/gz/emb.js" style="width: 293px;height: 443px;">{"handle":"theoryindependent","arch":"js","styles":{"a":"ffcc66","b":100,"c":"000000","d":"000000","k":"ffcc66","l":"ffcc66","m":"ffcc66","p":"10","q":"ffcc66","r":100,"surl":0,"fwtickm":1}}</script>
 </div>
+
 </body>
 </html>
